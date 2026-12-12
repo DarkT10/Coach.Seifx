@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Coach.Seifx - نظام التضخيم الصافي والسكري T1D (3250 سعرة)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0A0A0A;
+            --bg-secondary: #141414;
+            --bg-card: #1A1A1A;
+            --bg-elevated: #222222;
+            --accent-red: #E13E2D;
+            --accent-red-bright: #ff4d3b;
+            --accent-red-dark: #8f1d11;
+            --accent-red-glow: rgba(225, 62, 45, 0.35);
+            --text-main: #F5F5F7;
+            --text-silver: #C8C8D0;
+            --text-muted: #92929E;
+            --border-color: #28282E;
+            --border-highlight: rgba(225, 62, 45, 0.5);
+            --carb-highlight: #FFB020;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.65;
+            background-image: 
+                radial-gradient(circle at 12% 0%, rgba(225, 62, 45, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 88% 100%, rgba(225, 62, 45, 0.12) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            padding: 1.5rem 1rem 4rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        /* Tactical Hero Header */
+        .hero-header {
+            position: relative;
+            background: linear-gradient(145deg, #17171A 0%, #0C0C0E 100%);
+            border: 1px solid var(--border-color);
+            border-right: 6px solid var(--accent-red);
+            border-radius: 22px;
+            padding: 2rem;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.88);
+            overflow: hidden;
+        }
+
+        .hero-watermark {
+            position: absolute;
+            left: -20px;
+            bottom: -25px;
+            width: 320px;
+            height: 180px;
+            opacity: 0.045;
+            pointer-events: none;
+            fill: var(--accent-red);
+        }
+
+        .coach-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .coach-identity {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar-frame {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #202024, #0D0D10);
+            border: 2px solid var(--accent-red);
+            box-shadow: 0 0 24px var(--accent-red-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .coach-meta .handle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.38rem;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            direction: ltr;
+            justify-content: flex-end;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 19px;
+            height: 19px;
+            background: var(--accent-red);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.68rem;
+            box-shadow: 0 0 10px var(--accent-red);
+        }
+
+        .coach-meta .tagline {
+            font-size: 0.88rem;
+            color: var(--text-silver);
+            font-weight: 700;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .pill-badge {
+            background: rgba(225, 62, 45, 0.14);
+            border: 1px solid var(--border-highlight);
+            color: #ff6959;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .pill-badge.gold {
+            background: rgba(255, 176, 32, 0.12);
+            border-color: rgba(255, 176, 32, 0.45);
+            color: #ffc247;
+        }
+
+        .hero-content h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.35;
+            margin-bottom: 0.45rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-red);
+            text-shadow: 0 0 20px var(--accent-red-glow);
+        }
+
+        .hero-content p {
+            color: var(--text-silver);
+            font-size: 0.96rem;
+            max-width: 820px;
+        }
+
+        /* Athlete Biometrics Strip */
+        .bio-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            padding-top: 1.1rem;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .bio-chip {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.6rem 0.85rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bio-chip .b-lbl {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .bio-chip .b-val {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        /* Live Macro & Insulin-Helper Dashboard */
+        .dashboard-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.5rem;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .dash-title {
+            font-weight: 900;
+            font-size: 1.12rem;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .dash-title .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-red);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 62, 45, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(225, 62, 45, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 62, 45, 0); }
+        }
+
+        .reset-day-btn {
+            background: #1d1d22;
+            border: 1px solid var(--accent-red);
+            color: #ff6959;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.42rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .reset-day-btn:hover {
+            background: var(--accent-red);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--accent-red-glow);
+        }
+
+        /* Live Macros Progress Grid */
+        .live-macros {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .live-macro-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.95rem 0.75rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Highlighted Carb Counting Box for T1D Insulin Calculation */
+        .live-macro-item.carb-focus {
+            background: linear-gradient(145deg, #24190a 0%, #191614 100%);
+            border: 1.5px solid rgba(255, 176, 32, 0.65);
+            box-shadow: 0 6px 20px rgba(255, 176, 32, 0.14);
+        }
+
+        .carb-focus-tag {
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--carb-highlight);
+            color: #0A0A0A;
+            font-size: 0.68rem;
+            font-weight: 900;
+            padding: 0.08rem 0.55rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .live-macro-item .val {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.35rem;
+            color: #fff;
+            display: block;
+        }
+
+        .live-macro-item .val span {
+            color: var(--accent-red);
+            font-size: 0.92rem;
+        }
+
+        .live-macro-item.carb-focus .val span {
+            color: var(--carb-highlight);
+        }
+
+        .live-macro-item .lbl {
+            font-size: 0.8rem;
+            color: var(--text-silver);
+            font-weight: 700;
+        }
+
+        .progress-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            height: 14px;
+            background: #202026;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid #2f2f38;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-red-dark), var(--accent-red), var(--accent-red-bright));
+            border-radius: 999px;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 18px var(--accent-red-glow);
+        }
+
+        .progress-percent {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            color: var(--accent-red);
+            min-width: 48px;
+            text-align: left;
+        }
+
+        .victory-banner {
+            display: none;
+            margin-top: 1rem;
+            background: linear-gradient(90deg, rgba(225, 62, 45, 0.22), rgba(143, 29, 17, 0.32));
+            border: 1px solid var(--accent-red);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            text-align: center;
+            font-weight: 800;
+            color: #fff;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.6rem;
+            background: var(--bg-secondary);
+            padding: 0.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 0.98rem;
+            padding: 0.75rem 0.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-red-dark));
+            color: #fff;
+            box-shadow: 0 6px 20px var(--accent-red-glow);
+        }
+
+        .tab-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        /* Collapsible T1D & Lean Bulk Protocol Banner */
+        .protocol-accordion {
+            background: linear-gradient(145deg, #191616 0%, #121215 100%);
+            border: 1px solid var(--border-highlight);
+            border-right: 4px solid var(--carb-highlight);
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .protocol-toggle {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            padding: 1rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: right;
+            font-weight: 900;
+            font-size: 1.02rem;
+        }
+
+        .protocol-toggle .p-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .protocol-toggle .p-arrow {
+            color: var(--carb-highlight);
+            font-size: 0.9rem;
+            transition: transform 0.25s ease;
+        }
+
+        .protocol-accordion.open .p-arrow {
+            transform: rotate(180deg);
+        }
+
+        .protocol-body {
+            display: none;
+            padding: 0 1.35rem 1.25rem;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .protocol-accordion.open .protocol-body {
+            display: block;
+        }
+
+        .protocol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .p-rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+        }
+
+        .p-rule-card h4 {
+            color: var(--carb-highlight);
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 0.35rem;
+        }
+
+        .p-rule-card p {
+            color: var(--text-silver);
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+
+        /* Section Header */
+        .sec-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .sec-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .sec-title .slash {
+            width: 12px;
+            height: 26px;
+            background: var(--accent-red);
+            transform: skewX(-20deg);
+            box-shadow: 0 0 12px var(--accent-red-glow);
+        }
+
+        /* Meal Cards */
+        .meals-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .meal-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.5rem;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .meal-card:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-2px);
+        }
+
+        .meal-card.checked {
+            border-color: var(--accent-red);
+            background: linear-gradient(145deg, #1b0c0b 0%, #111114 100%);
+        }
+
+        .meal-card.checked .meal-name {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .meal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .meal-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .custom-checkbox {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            border: 2px solid var(--accent-red);
+            background: #1d1d22;
+            color: transparent;
+            font-size: 1.15rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox:hover {
+            box-shadow: 0 0 14px var(--accent-red-glow);
+        }
+
+        .meal-card.checked .custom-checkbox {
+            background: var(--accent-red);
+            color: #fff;
+            box-shadow: 0 4px 14px var(--accent-red-glow);
+        }
+
+        .meal-idx {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.86rem;
+            color: var(--accent-red);
+            background: rgba(225, 62, 45, 0.12);
+            border: 1px solid rgba(225, 62, 45, 0.35);
+            padding: 0.25rem 0.65rem;
+            border-radius: 8px;
+        }
+
+        .meal-name {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #fff;
+            transition: color 0.2s ease;
+        }
+
+        .meal-badges-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Prominent Net Carbs Badge for Insulin Bolus Calculation */
+        .net-carb-badge {
+            background: rgba(255, 176, 32, 0.14);
+            border: 1.5px solid rgba(255, 176, 32, 0.65);
+            color: #ffc658;
+            font-weight: 900;
+            font-size: 0.88rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .meal-kcal-badge {
+            background: #202026;
+            border: 1px solid #35353f;
+            color: #ff6959;
+            font-weight: 800;
+            font-size: 0.88rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 10px;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            margin-bottom: 1.15rem;
+        }
+
+        .ingredients-list li {
+            position: relative;
+            padding-right: 1.4rem;
+            margin-bottom: 0.65rem;
+            color: #EAEAEF;
+            font-size: 0.99rem;
+        }
+
+        .ingredients-list li::before {
+            content: "▸";
+            position: absolute;
+            right: 0;
+            color: var(--accent-red);
+            font-weight: 900;
+        }
+
+        .med-note {
+            display: inline-block;
+            background: rgba(225, 62, 45, 0.12);
+            color: #ff8578;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.1rem 0.55rem;
+            border-radius: 6px;
+            margin-right: 0.35rem;
+        }
+
+        .alt-box {
+            background: var(--bg-card);
+            border-right: 3px solid var(--accent-red);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.93rem;
+            color: var(--text-silver);
+        }
+
+        .meal-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .macro-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .m-tag {
+            background: var(--bg-card);
+            border: 1px solid #2d2d35;
+            color: var(--text-silver);
+            font-size: 0.83rem;
+            font-weight: 700;
+            padding: 0.25rem 0.72rem;
+            border-radius: 7px;
+        }
+
+        .m-tag strong {
+            color: #fff;
+        }
+
+        .m-tag.carb-tag {
+            border-color: rgba(255, 176, 32, 0.45);
+            color: #ffc658;
+        }
+
+        .m-tag.carb-tag strong {
+            color: #ffc658;
+        }
+
+        .action-label {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .meal-card.checked .action-label {
+            color: #ff6959;
+        }
+
+        /* Tab 2: Hydration & Skin/Hair Routine */
+        .hydration-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .water-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .water-cups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+            gap: 0.65rem;
+        }
+
+        .water-cup {
+            background: var(--bg-card);
+            border: 1px solid #2e2e36;
+            border-radius: 12px;
+            padding: 0.75rem 0.4rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .water-cup:hover {
+            border-color: var(--accent-red);
+        }
+
+        .water-cup.drunk {
+            background: linear-gradient(145deg, rgba(225, 62, 45, 0.25), rgba(143, 29, 17, 0.35));
+            border-color: var(--accent-red);
+            box-shadow: 0 4px 12px var(--accent-red-glow);
+        }
+
+        .water-cup .cup-icon {
+            font-size: 1.25rem;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .water-cup .cup-ml {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .water-cup.drunk .cup-ml {
+            color: #fff;
+        }
+
+        .routine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .routine-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-red);
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+
+        .routine-card h3 {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .routine-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.7rem;
+            background: var(--bg-card);
+            border: 1px solid #282830;
+            border-radius: 10px;
+            margin-bottom: 0.65rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .routine-item:hover {
+            border-color: var(--border-highlight);
+        }
+
+        .routine-item.done {
+            border-color: var(--accent-red);
+            opacity: 0.75;
+        }
+
+        .routine-item.done span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .r-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid var(--accent-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: transparent;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .routine-item.done .r-check {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        /* Tab 3: Shopping Table */
+        .table-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow-x: auto;
+            margin-bottom: 1.25rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        thead {
+            background: linear-gradient(90deg, var(--accent-red-dark), var(--accent-red));
+            color: #fff;
+        }
+
+        th {
+            padding: 1rem;
+            font-weight: 800;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.94rem;
+        }
+
+        tbody tr {
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(225, 62, 45, 0.08);
+        }
+
+        tbody tr.bought td {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            background: rgba(225, 62, 45, 0.04);
+        }
+
+        .shop-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid var(--accent-red);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            font-size: 0.8rem;
+            font-weight: 900;
+        }
+
+        tbody tr.bought .shop-check {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .cost-col {
+            color: #ff6959;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .budget-summary {
+            background: linear-gradient(135deg, #210b09 0%, #141418 100%);
+            border: 1px solid var(--accent-red);
+            border-radius: 16px;
+            padding: 1.4rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 10px 30px var(--accent-red-glow);
+            margin-bottom: 1.5rem;
+        }
+
+        .budget-summary .big-price {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--accent-red);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--accent-red);
+            direction: ltr;
+            display: inline-block;
+        }
+
+        @media (max-width: 720px) {
+            .live-macros, .bio-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-content h1 {
+                font-size: 1.58rem;
+            }
+            .tab-btn {
+                font-size: 0.85rem;
+                padding: 0.65rem 0.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero Header with Custom @Coach.Seifx Character Avatar -->
+    <header class="hero-header">
+        <svg class="hero-watermark" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 15 C95 28, 88 30, 82 20 C75 35, 50 35, 10 20 C35 45, 45 60, 35 80 C60 68, 80 72, 100 92 C120 72, 140 68, 165 80 C155 60, 165 45, 190 20 C150 35, 125 35, 118 20 C112 30, 105 28, 100 15 Z"/>
+        </svg>
+
+        <div class="coach-top-row">
+            <div class="coach-identity">
+                <!-- Custom SVG Mascot Avatar (@Coach.Seifx: Beanie + Glasses + Athletic Black/Red) -->
+                <div class="avatar-frame">
+                    <svg width="66" height="66" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="#141418"/>
+                        <path d="M12 98 C15 76, 30 70, 50 70 C70 70, 85 76, 88 98 Z" fill="#1f1f24" stroke="#E13E2D" stroke-width="2"/>
+                        <path d="M50 78 L42 75 L45 81 L50 84 L55 81 L58 75 Z" fill="#E13E2D"/>
+                        <rect x="42" y="56" width="16" height="16" rx="4" fill="#9c6b4e"/>
+                        <path d="M33 36 C33 22, 67 22, 67 36 L65 52 C65 61, 57 65, 50 65 C43 65, 35 61, 35 52 Z" fill="#b07b5c"/>
+                        <path d="M44 61 Q50 66 56 61 L54 64 Q50 67 46 64 Z" fill="#1a1a1a"/>
+                        <path d="M44 55 Q50 53 56 55" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+                        <path d="M31 35 C31 14, 69 14, 69 35 Z" fill="#222226" stroke="#35353d" stroke-width="1.5"/>
+                        <rect x="30" y="29" width="40" height="8" rx="3" fill="#16161a" stroke="#E13E2D" stroke-width="1"/>
+                        <path d="M50 20 L44 18 L46 22 L50 24 L54 22 L56 18 Z" fill="#E13E2D"/>
+                        <rect x="36" y="39" width="12" height="8" rx="2" fill="rgba(255,255,255,0.08)" stroke="#111" stroke-width="2.2"/>
+                        <rect x="52" y="39" width="12" height="8" rx="2" fill="rgba(255,255,255,0.08)" stroke="#111" stroke-width="2.2"/>
+                        <line x1="48" y1="42" x2="52" y2="42" stroke="#111" stroke-width="2.2"/>
+                        <line x1="36" y1="36" x2="47" y2="38" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="64" y1="36" x2="53" y2="38" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="coach-meta">
+                    <div class="handle">@Coach.Seifx <span class="verified-badge">✓</span></div>
+                    <div class="tagline">بروتوكول التضخيم الصافي والسكري T1D • 3250 KCAL</div>
+                </div>
+            </div>
+
+            <div class="hero-badges">
+                <span class="pill-badge gold">🩸 حساب كارب دقيق للأنسولين</span>
+                <span class="pill-badge">🎯 الهدف: 75kg ➔ 85kg (6 شهور)</span>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>خطة التضخيم الصافي <span>3250 سعرة حرارية</span></h1>
+            <p>مصممة علمياً وطبياً لطالب طب بشري بمستوى نشاط عالي، مع توزيع منتظم للكربوهيدرات منخفضة المؤشر الجلايسيمي (Low GI) لضبط السكري من النوع الأول (T1D)، بناء 10 كجم عضل صافي، وتقليل دهون البطن.</p>
+        </div>
+
+        <div class="bio-strip">
+            <div class="bio-chip">
+                <span class="b-lbl">الوزن الحالي / الطول</span>
+                <span class="b-val">75 كجم / 174 سم</span>
+            </div>
+            <div class="bio-chip">
+                <span class="b-lbl">الهدف (6 شهور)</span>
+                <span class="b-val">85 كجم (+1.6 كجم/شهر)</span>
+            </div>
+            <div class="bio-chip">
+                <span class="b-lbl">الحالة الصحية</span>
+                <span class="b-val">السكري النوع الأول (T1D)</span>
+            </div>
+            <div class="bio-chip">
+                <span class="b-lbl">مستوى النشاط</span>
+                <span class="b-val">عالي (كلية + جيم + حركة)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Macro & Insulin-Helper Dashboard -->
+    <section class="dashboard-card">
+        <div class="dash-header">
+            <div class="dash-title">
+                <span class="pulse-dot"></span>
+                <span>لوحة التحكم وحساب الأنسولين (<span id="meals-done-txt" style="color: var(--accent-red);">0/5</span> وجبات)</span>
+            </div>
+            <button class="reset-day-btn" onclick="resetDailyProgress()">بدء يوم جديد ↻</button>
+        </div>
+
+        <div class="live-macros">
+            <div class="live-macro-item">
+                <span class="val" id="live-cals">0 <span>/ 3250</span></span>
+                <span class="lbl">السعرات (Kcal)</span>
+            </div>
+            <div class="live-macro-item">
+                <span class="val" id="live-protein">0 <span>/ 185g</span></span>
+                <span class="lbl">البروتين الصافي</span>
+            </div>
+            <div class="live-macro-item carb-focus">
+                <span class="carb-focus-tag">حساب الكارب للأنسولين</span>
+                <span class="val" id="live-carbs">0 <span>/ 395g</span></span>
+                <span class="lbl">إجمالي الكارب (Carbs)</span>
+            </div>
+            <div class="live-macro-item">
+                <span class="val" id="live-fats">0 <span>/ 95g</span></span>
+                <span class="lbl">الدهون الصحية</span>
+            </div>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="main-progress-bar"></div>
+            </div>
+            <div class="progress-percent" id="progress-pct">0%</div>
+        </div>
+
+        <div class="victory-banner" id="victory-banner">
+            🔥 وحش يا دكتور! أتممت 100% من خطة التضخيم الصافي (3250 سعرة / 395g كارب) بنجاح!
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('meals', this)">🍽️ الوجبات وحساب الكارب</button>
+        <button class="tab-btn" onclick="switchTab('routine', this)">💧 الماء والبشرة</button>
+        <button class="tab-btn" onclick="switchTab('shopping', this)">🛒 المشتريات</button>
+    </nav>
+
+    <!-- TAB 1: MEALS & T1D PROTOCOL -->
+    <div id="tab-meals" class="tab-section active">
+
+        <!-- Collapsible T1D & Lean Bulk Protocol Banner -->
+        <div class="protocol-accordion open" id="t1d-protocol">
+            <button class="protocol-toggle" onclick="toggleProtocol()">
+                <span class="p-title">🩺 بروتوكول التضخيم الصافي والسكري (T1D Protocol) — قواعد أساسية</span>
+                <span class="p-arrow">▼</span>
+            </button>
+            <div class="protocol-body">
+                <div class="protocol-grid">
+                    <div class="p-rule-card">
+                        <h4>1. ترتيب الأكل (Food Sequencing)</h4>
+                        <p>ابدأ دائماً بـ <strong>الألياف (طبق الملفوف)</strong> ثم <strong>البروتين والدهون</strong>، واترك <strong>النشويات (العيش/المكرونة/البطاطا)</strong> في النهاية؛ هذا يقلل قفزة السكر بعد الأكل بنسبة تصل إلى 35-40%.</p>
+                    </div>
+                    <div class="p-rule-card">
+                        <h4>2. توزيع الكارب المنتظم (65g - 115g)</h4>
+                        <p>تم ضبط الكارب في كل وجبة بأرقام واضحة وثابتة لتسهيل حساب نسبة الأنسولين إلى الكربوهيدرات (I:C Ratio) وتجنب الارتفاعات المفاجئة أو الهبوط أثناء الكلية والتمرين.</p>
+                    </div>
+                    <div class="p-rule-card">
+                        <h4>3. النشا المقاوم وتقليل دهون البطن</h4>
+                        <p>اسلق المكرونة <strong>Al Dente (نصف سلقة)</strong>، ويفضل تبريد البطاطا الحلوة والمكرونة في الثلاجة ثم تسخينها لزيادة <strong>النشا المقاوم (Resistant Starch)</strong> مما يرفع حساسية الأنسولين ويقلل دهون المعدة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sec-head">
+            <h2 class="sec-title"><span class="slash"></span> جدول الوجبات اليومي (5 وجبات)</h2>
+            <span style="font-size: 0.85rem; color: var(--text-silver);">اضغط على المربع لتسجيل الوجبة وحساب الكارب</span>
+        </div>
+
+        <div class="meals-stack">
+            <!-- Meal 1 -->
+            <div class="meal-card" id="meal-card-1" data-cals="800" data-p="36" data-c="80" data-f="34">
+                <div class="meal-top">
+                    <div class="meal-left">
+                        <button class="custom-checkbox" onclick="toggleMeal(1)" aria-label="تحديد وجبة 1">✓</button>
+                        <span class="meal-idx">MEAL 01</span>
+                        <h3 class="meal-name">وجبة الإفطار</h3>
+                    </div>
+                    <div class="meal-badges-right">
+                        <span class="net-carb-badge">🩸 صافي الكارب: 80g</span>
+                        <span class="meal-kcal-badge">~800 سعرة</span>
+                    </div>
+                </div>
+                <ul class="ingredients-list">
+                    <li><strong>4 بيضات كاملة</strong> مطهوة بملعقة صغيرة زيت زيتون.</li>
+                    <li><strong>1.5 رغيف عيش بلدي أسمر بالردة (~150 جم)</strong> <span class="med-note">بديل الفطيرة لتجنب Delayed Spike وتقليل دهون البطن</span> (يمكن تناول الفطيرة مرة واحدة أسبوعياً فقط).</li>
+                    <li><strong>طبق ملفوف (كرنب) كبير مقطع</strong> مع خل التفاح أو الليمون <span class="med-note">يُؤكل أولاً لتقليل امتصاص الجلوكوز</span>.</li>
+                </ul>
+                <div class="meal-bottom">
+                    <div class="macro-tags">
+                        <span class="m-tag">بروتين: <strong>36g</strong></span>
+                        <span class="m-tag carb-tag">كارب: <strong>80g</strong></span>
+                        <span class="m-tag">دهون: <strong>34g</strong></span>
+                    </div>
+                    <span class="action-label" onclick="toggleMeal(1)">⬜ اضغط عند الانتهاء</span>
+                </div>
+            </div>
+
+            <!-- Meal 2 -->
+            <div class="meal-card" id="meal-card-2" data-cals="300" data-p="5" data-c="65" data-f="1">
+                <div class="meal-top">
+                    <div class="meal-left">
+                        <button class="custom-checkbox" onclick="toggleMeal(2)" aria-label="تحديد وجبة 2">✓</button>
+                        <span class="meal-idx">MEAL 02</span>
+                        <h3 class="meal-name">ما قبل التمرين بـ 45 دقيقة</h3>
+                    </div>
+                    <div class="meal-badges-right">
+                        <span class="net-carb-badge">🩸 صافي الكارب: 65g</span>
+                        <span class="meal-kcal-badge">~300 سعرة</span>
+                    </div>
+                </div>
+                <ul class="ingredients-list">
+                    <li><strong>سموذي الطاقة:</strong> 150 جم فراولة مجمدة + ماء بارد + سكوب Pre-workout.</li>
+                    <li><strong>220 جم بطاطا حلوة مشوية أو مسلوقة</strong> <span class="med-note">كربوهيدرات معقدة تمنع هبوط السكر أثناء التمرين</span>.</li>
+                </ul>
+                <div class="meal-bottom">
+                    <div class="macro-tags">
+                        <span class="m-tag">بروتين: <strong>5g</strong></span>
+                        <span class="m-tag carb-tag">كارب: <strong>65g</strong></span>
+                        <span class="m-tag">دهون: <strong>1g</strong></span>
+                    </div>
+                    <span class="action-label" onclick="toggleMeal(2)">⬜ اضغط عند الانتهاء</span>
+                </div>
+            </div>
+
+            <!-- Meal 3 -->
+            <div class="meal-card" id="meal-card-3" data-cals="950" data-p="68" data-c="115" data-f="22">
+                <div class="meal-top">
+                    <div class="meal-left">
+                        <button class="custom-checkbox" onclick="toggleMeal(3)" aria-label="تحديد وجبة 3">✓</button>
+                        <span class="meal-idx">MEAL 03</span>
+                        <h3 class="meal-name">الغداء / وجبة ما بعد التمرين</h3>
+                    </div>
+                    <div class="meal-badges-right">
+                        <span class="net-carb-badge">🩸 صافي الكارب: 115g</span>
+                        <span class="meal-kcal-badge">~950 سعرة</span>
+                    </div>
+                </div>
+                <ul class="ingredients-list">
+                    <li><strong>200 جم صدور دجاج</strong> مشوية أو مسلوقة (أو أوراك مخليّة منزوعة الجلد).</li>
+                    <li><strong>350 جم مكرونة فوسيلي (Fusili) مسلوقة Al Dente</strong> <span class="med-note">نصف سلقة لتقليل المؤشر الجلايسيمي GI</span> + صلصة طماطم منزلية بالثوم والكمون.</li>
+                    <li><strong>طبق ملفوف وخيار كبير</strong> + ملعقة كبيرة زيت زيتون وخل (يُؤكل قبل المكرونة).</li>
+                </ul>
+                <div class="meal-bottom">
+                    <div class="macro-tags">
+                        <span class="m-tag">بروتين: <strong>68g</strong></span>
+                        <span class="m-tag carb-tag">كارب: <strong>115g</strong></span>
+                        <span class="m-tag">دهون: <strong>22g</strong></span>
+                    </div>
+                    <span class="action-label" onclick="toggleMeal(3)">⬜ اضغط عند الانتهاء</span>
+                </div>
+            </div>
+
+            <!-- Meal 4 -->
+            <div class="meal-card" id="meal-card-4" data-cals="550" data-p="18" data-c="65" data-f="22">
+                <div class="meal-top">
+                    <div class="meal-left">
+                        <button class="custom-checkbox" onclick="toggleMeal(4)" aria-label="تحديد وجبة 4">✓</button>
+                        <span class="meal-idx">MEAL 04</span>
+                        <h3 class="meal-name">سناك الكلية / العصر</h3>
+                    </div>
+                    <div class="meal-badges-right">
+                        <span class="net-carb-badge">🩸 صافي الكارب: 65g</span>
+                        <span class="meal-kcal-badge">~550 سعرة</span>
+                    </div>
+                </div>
+                <ul class="ingredients-list">
+                    <li><strong>2 شريحة توست أسمر حبوب كاملة</strong> (أو رغيف عيش بلدي صغير).</li>
+                    <li><strong>2 ملعقة كبيرة زبدة فول سوداني طبيعية (35 جم)</strong> <span class="med-note">تبطئ امتصاص السكر</span>.</li>
+                    <li><strong>2 ثمرة فاكهة متوسطة منخفضة المؤشر الجلايسيمي</strong> (تفاح أخضر/أحمر، برتقال، أو جوافة).</li>
+                </ul>
+                <div class="meal-bottom">
+                    <div class="macro-tags">
+                        <span class="m-tag">بروتين: <strong>18g</strong></span>
+                        <span class="m-tag carb-tag">كارب: <strong>65g</strong></span>
+                        <span class="m-tag">دهون: <strong>22g</strong></span>
+                    </div>
+                    <span class="action-label" onclick="toggleMeal(4)">⬜ اضغط عند الانتهاء</span>
+                </div>
+            </div>
+
+            <!-- Meal 5 -->
+            <div class="meal-card" id="meal-card-5" data-cals="650" data-p="58" data-c="70" data-f="16">
+                <div class="meal-top">
+                    <div class="meal-left">
+                        <button class="custom-checkbox" onclick="toggleMeal(5)" aria-label="تحديد وجبة 5">✓</button>
+                        <span class="meal-idx">MEAL 05</span>
+                        <h3 class="meal-name">وجبة العشاء</h3>
+                    </div>
+                    <div class="meal-badges-right">
+                        <span class="net-carb-badge">🩸 صافي الكارب: 70g</span>
+                        <span class="meal-kcal-badge">~650 سعرة</span>
+                    </div>
+                </div>
+                <ul class="ingredients-list">
+                    <li>
+                        <strong>مصدر البروتين بطيء الامتصاص (اختر واحداً):</strong>
+                        <div class="alt-box">
+                            • <strong>250 جم جبنة قريش</strong> + ملعقة كبيرة زيت زيتون + حبة البركة (بروتين كازين ممتاز للاستشفاء الليلي واستقرار السكر).<br>
+                            • <strong>أو 250 جم فول مدمس</strong> + 2 بيضة مسلوقة + ملعقة زيت زيتون.
+                        </div>
+                    </li>
+                    <li><strong>250 جم بطاطا حلوة مشوية</strong>.</li>
+                    <li><strong>ملفوف وخيار</strong> طازج.</li>
+                </ul>
+                <div class="meal-bottom">
+                    <div class="macro-tags">
+                        <span class="m-tag">بروتين: <strong>58g</strong></span>
+                        <span class="m-tag carb-tag">كارب: <strong>70g</strong></span>
+                        <span class="m-tag">دهون: <strong>16g</strong></span>
+                    </div>
+                    <span class="action-label" onclick="toggleMeal(5)">⬜ اضغط عند الانتهاء</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: HYDRATION & SKIN/HAIR ROUTINE -->
+    <div id="tab-routine" class="tab-section">
+        <div class="sec-head">
+            <h2 class="sec-title"><span class="slash"></span> متتبع شرب الماء (3 لتر يومياً)</h2>
+            <span id="water-total-txt" style="font-weight: 800; color: var(--accent-red);">0 / 3000 مل</span>
+        </div>
+
+        <div class="hydration-card">
+            <div class="water-header">
+                <span style="font-size: 0.92rem; color: var(--text-silver);">الترطيب المنتظم أساسي لضبط سكر الدم، طرد الصوديوم الزائد من البطن، وصفاء البشرة (12 كوب × 250 مل):</span>
+            </div>
+            <div class="water-cups-grid" id="water-grid"></div>
+        </div>
+
+        <div class="sec-head">
+            <h2 class="sec-title"><span class="slash"></span> روتين الوجه والشعر (صفر تكلفة)</h2>
+        </div>
+
+        <div class="routine-grid">
+            <div class="routine-card">
+                <h3>☀️ روتين الصباح وبعد التمرين</h3>
+                <div class="routine-item" id="r-1" onclick="toggleRoutine('r-1')">
+                    <div class="r-check">✓</div>
+                    <span>غسل الوجه بالماء الفاتر فقط وتجفيفه بالطبطبة بمنشفة قطنية نظيفة.</span>
+                </div>
+                <div class="routine-item" id="r-2" onclick="toggleRoutine('r-2')">
+                    <div class="r-check">✓</div>
+                    <span>غسل الوجه والشعر بالماء الفاتر فوراً بعد التمرين لإزالة العرق والدهون.</span>
+                </div>
+                <div class="routine-item" id="r-3" onclick="toggleRoutine('r-3')">
+                    <div class="r-check">✓</div>
+                    <span>تدليك فروة الرأس بأطراف الأصابع وتمشيط الشعر بمشط واسع وهو مبلل.</span>
+                </div>
+            </div>
+
+            <div class="routine-card">
+                <h3>🌙 روتين المساء والعادات الذهبية</h3>
+                <div class="routine-item" id="r-4" onclick="toggleRoutine('r-4')">
+                    <div class="r-check">✓</div>
+                    <span>مسح الوجه بماء الأرز المنقوع أو الشاي الأخضر البارد لمدة 10 دقائق ثم شطفه.</span>
+                </div>
+                <div class="routine-item" id="r-5" onclick="toggleRoutine('r-5')">
+                    <div class="r-check">✓</div>
+                    <span>تجنب لمس أو عصر الحبوب نهائياً لمنع البقع الداكنة.</span>
+                </div>
+                <div class="routine-item" id="r-6" onclick="toggleRoutine('r-6')">
+                    <div class="r-check">✓</div>
+                    <span>تغيير أو قلب كيس المخدة (كل 3 أيام) قبل النوم.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: SHOPPING LIST -->
+    <div id="tab-shopping" class="tab-section">
+        <div class="sec-head">
+            <h2 class="sec-title"><span class="slash"></span> قائمة المشتريات الشهرية المعدّلة</h2>
+            <span style="font-size: 0.85rem; color: var(--text-silver);">اضغط على الصنف لتحديده عند الشراء</span>
+        </div>
+
+        <div class="table-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 45px;">تم</th>
+                        <th>الصنف الغذائي</th>
+                        <th>الكمية اليومية</th>
+                        <th>الكمية الشهرية</th>
+                        <th>التكلفة التقديرية</th>
+                    </tr>
+                </thead>
+                <tbody id="shopping-tbody">
+                    <tr onclick="toggleShop(0)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>صدور دجاج (بانية)</strong></td>
+                        <td>200 جم (نيئ)</td>
+                        <td>6 كيلو</td>
+                        <td class="cost-col">1,250 - 1,350 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(1)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>بيض بلدي أو أحمر</strong></td>
+                        <td>4 بيضات</td>
+                        <td>120 بيضة (4 كراتين)</td>
+                        <td class="cost-col">640 - 700 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(2)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>جبنة قريش (أو فول مدمس)</strong></td>
+                        <td>250 جم</td>
+                        <td>7.5 كيلو</td>
+                        <td class="cost-col">550 - 650 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(3)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>عيش بلدي أسمر بالردة + توست أسمر</strong></td>
+                        <td>2.5 رغيف (أو 1.5 رغيف + 2 توست)</td>
+                        <td>75 رغيف / توست</td>
+                        <td class="cost-col">180 - 250 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(4)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>بطاطا حلوة</strong></td>
+                        <td>470 جم</td>
+                        <td>14 كيلو</td>
+                        <td class="cost-col">260 - 320 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(5)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>مكرونة فوسيلي (Fusili)</strong></td>
+                        <td>135 جم (جافة)</td>
+                        <td>4 كيلو</td>
+                        <td class="cost-col">150 - 180 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(6)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>زبدة فول سوداني طبيعية</strong></td>
+                        <td>2 ملعقة (35 جم)</td>
+                        <td>1 كيلو (برطمان كبير)</td>
+                        <td class="cost-col">180 - 230 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(7)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>فراولة مجمدة</strong></td>
+                        <td>150 جم</td>
+                        <td>4.5 كيلو</td>
+                        <td class="cost-col">200 - 250 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(8)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>ملفوف (كرنب) وخيار</strong></td>
+                        <td>~350 جم</td>
+                        <td>10.5 كيلو</td>
+                        <td class="cost-col">170 - 220 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(9)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>فاكهة منخفضة GI (تفاح/برتقال/جوافة)</strong></td>
+                        <td>2 ثمرة (~300 جم)</td>
+                        <td>9 كيلو</td>
+                        <td class="cost-col">250 - 350 ج.م</td>
+                    </tr>
+                    <tr onclick="toggleShop(10)">
+                        <td><span class="shop-check">✓</span></td>
+                        <td><strong>زيت زيتون، خل تفاح، صلصة، توابل</strong></td>
+                        <td>2.5 ملعقة زيت + خل</td>
+                        <td>850 مل زيت + صلصة</td>
+                        <td class="cost-col">480 - 580 ج.م</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="budget-summary">
+            <div>
+                <div style="font-weight: 800; font-size: 1.1rem; color: #fff;">الإجمالي الشهري بعد استبدال الفطيرة بالعيش البلدي (145 - 170 ج.م / يوم)</div>
+                <div style="font-size: 0.85rem; color: var(--text-silver);">وفّرت ~300 ج.م شهرياً وحصلت على تحكم أفضل في السكر ودهون البطن</div>
+            </div>
+            <div class="big-price">4,310 - 5,080 ج.م</div>
+        </div>
+    </div>
+
+    <footer>
+        تم التطوير والتصميم الطبي والرياضي لـ <strong>@Coach.Seifx</strong> • بالتوفيق في الكلية والجيم
+    </footer>
+</div>
+
+<script>
+    const STATE_KEY = 'coach_seifx_t1d_v3';
+
+    let appState = {
+        meals: {},
+        water: [],
+        routines: {},
+        shopping: {},
+        protocolOpen: true
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const saved = localStorage.getItem(STATE_KEY);
+        if (saved) {
+            try {
+                appState = Object.assign(appState, JSON.parse(saved));
+            } catch (e) {}
+        }
+        renderWaterCups();
+        restoreUI();
+        recalculateDashboard();
+    });
+
+    function saveAppState() {
+        localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+    }
+
+    function toggleProtocol() {
+        const acc = document.getElementById('t1d-protocol');
+        acc.classList.toggle('open');
+        appState.protocolOpen = acc.classList.contains('open');
+        saveAppState();
+    }
+
+    function switchTab(tabName, btnEl) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+        btnEl.classList.add('active');
+        document.getElementById(`tab-${tabName}`).classList.add('active');
+    }
+
+    function toggleMeal(id) {
+        appState.meals[id] = !appState.meals[id];
+        applyMealCardUI(id, appState.meals[id]);
+        saveAppState();
+        recalculateDashboard();
+    }
+
+    function applyMealCardUI(id, isChecked) {
+        const card = document.getElementById(`meal-card-${id}`);
+        const label = card.querySelector('.action-label');
+        if (isChecked) {
+            card.classList.add('checked');
+            label.textContent = '✅ تم تناول الوجبة وحساب الكارب';
+        } else {
+            card.classList.remove('checked');
+            label.textContent = '⬜ اضغط عند الانتهاء';
+        }
+    }
+
+    function recalculateDashboard() {
+        let count = 0, cals = 0, p = 0, c = 0, f = 0;
+        for (let i = 1; i <= 5; i++) {
+            const card = document.getElementById(`meal-card-${i}`);
+            if (card && card.classList.contains('checked')) {
+                count++;
+                cals += parseInt(card.dataset.cals, 10);
+                p += parseInt(card.dataset.p, 10);
+                c += parseInt(card.dataset.c, 10);
+                f += parseInt(card.dataset.f, 10);
+            }
+        }
+
+        document.getElementById('meals-done-txt').textContent = `${count}/5`;
+        document.getElementById('live-cals').innerHTML = `${cals} <span>/ 3250</span>`;
+        document.getElementById('live-protein').innerHTML = `${p} <span>/ 185g</span>`;
+        document.getElementById('live-carbs').innerHTML = `${c} <span>/ 395g</span>`;
+        document.getElementById('live-fats').innerHTML = `${f} <span>/ 95g</span>`;
+
+        const pct = Math.round((count / 5) * 100);
+        document.getElementById('main-progress-bar').style.width = `${pct}%`;
+        document.getElementById('progress-pct').textContent = `${pct}%`;
+
+        const banner = document.getElementById('victory-banner');
+        banner.style.display = (count === 5) ? 'block' : 'none';
+    }
+
+    function renderWaterCups() {
+        const grid = document.getElementById('water-grid');
+        grid.innerHTML = '';
+        for (let i = 0; i < 12; i++) {
+            const isDrunk = appState.water.includes(i);
+            const cup = document.createElement('div');
+            cup.className = `water-cup ${isDrunk ? 'drunk' : ''}`;
+            cup.innerHTML = `<span class="cup-icon">${isDrunk ? '💧' : '🥛'}</span><span class="cup-ml">250ml</span>`;
+            cup.onclick = () => toggleWater(i);
+            grid.appendChild(cup);
+        }
+        document.getElementById('water-total-txt').textContent = `${appState.water.length * 250} / 3000 مل`;
+    }
+
+    function toggleWater(idx) {
+        const pos = appState.water.indexOf(idx);
+        if (pos > -1) {
+            appState.water.splice(pos, 1);
+        } else {
+            appState.water.push(idx);
+        }
+        saveAppState();
+        renderWaterCups();
+    }
+
+    function toggleRoutine(rId) {
+        appState.routines[rId] = !appState.routines[rId];
+        const el = document.getElementById(rId);
+        if (el) el.classList.toggle('done', appState.routines[rId]);
+        saveAppState();
+    }
+
+    function toggleShop(rowIdx) {
+        appState.shopping[rowIdx] = !appState.shopping[rowIdx];
+        const rows = document.querySelectorAll('#shopping-tbody tr');
+        if (rows[rowIdx]) rows[rowIdx].classList.toggle('bought', appState.shopping[rowIdx]);
+        saveAppState();
+    }
+
+    function restoreUI() {
+        const acc = document.getElementById('t1d-protocol');
+        if (acc) acc.classList.toggle('open', appState.protocolOpen !== false);
+
+        for (let i = 1; i <= 5; i++) {
+            applyMealCardUI(i, !!appState.meals[i]);
+        }
+        Object.keys(appState.routines).forEach(rId => {
+            const el = document.getElementById(rId);
+            if (el && appState.routines[rId]) el.classList.add('done');
+        });
+        const rows = document.querySelectorAll('#shopping-tbody tr');
+        Object.keys(appState.shopping).forEach(idx => {
+            if (rows[idx] && appState.shopping[idx]) rows[idx].classList.add('bought');
+        });
+    }
+
+    function resetDailyProgress() {
+        appState.meals = {};
+        appState.water = [];
+        appState.routines = {};
+        saveAppState();
+        for (let i = 1; i <= 5; i++) applyMealCardUI(i, false);
+        document.querySelectorAll('.routine-item').forEach(el => el.classList.remove('done'));
+        renderWaterCups();
+        recalculateDashboard();
+    }
+</script>
+
+</body>
+</html>
